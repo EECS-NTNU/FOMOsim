@@ -402,7 +402,7 @@ class BS_PILOT_FF(Policy):
                 time_now = simul.time
                 day = simul.day()
                 hour = simul.hour()
-                minute_in_current_hour = time_now - day*24*60 - hour*60
+                minute_in_current_hour = time_now % 60
                 minutes_current_hour = min(60-minute_in_current_hour,planning_horizon)
                 minutes_next_hour = planning_horizon - minutes_current_hour
                 
